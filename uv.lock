@@ -508,8 +508,8 @@ dev = [{ name = "ruff", specifier = ">=0.8.0" }]
 
 [[package]]
 name = "schalti-ui"
-version = "2.0.1"
-source = { git = "https://github.com/YoMamasNerd/schalti_ui.git?branch=master#c69aab22ffaaf5402b7dfdf0ba2a10afc6996485" }
+version = "2.0.2"
+source = { git = "https://github.com/YoMamasNerd/schalti_ui.git?branch=master#5520efc9c777df192d4d38ab5600aea3b65c90ad" }
 dependencies = [
     { name = "django" },
 ]
