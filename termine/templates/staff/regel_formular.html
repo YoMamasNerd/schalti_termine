@@ -1,4 +1,5 @@
 {% extends "staff/base_staff.html" %}
+{% load schalti_tags %}
 {% load static %}
 
 {% block titel %}{% if regel %}Regel bearbeiten{% else %}Neue Regel{% endif %} · {{ SITE_NAME }}{% endblock %}
@@ -12,7 +13,7 @@
     <h1 style="margin:0">{% if regel %}Rhythmus-Regel bearbeiten{% else %}Neue Rhythmus-Regel{% endif %}</h1>
     {% if regel %}
       <a class="knopf knopf--leise knopf--klein" href="{% url 'termine:regel_neu' %}?kopie_von={{ regel.pk }}">
-        <sl-icon name="copy"></sl-icon> Als Vorlage kopieren
+        {% icon "copy" size=16 %} Als Vorlage kopieren
       </a>
     {% endif %}
   </div>
@@ -85,7 +86,7 @@
 
       <div class="karte" style="margin-bottom:1.25rem">
         <h2 style="margin-top:0; font-size:1.05rem; display:flex; align-items:center; gap:0.4rem">
-          <sl-icon name="info-circle" style="color:var(--marke)"></sl-icon>
+          {% icon "info" size=16 %}
           Hinweise zum Rhythmus
         </h2>
         <ul style="margin:0; padding-left:1.2rem; font-size:0.88rem; color:var(--text-leise); line-height:1.55">

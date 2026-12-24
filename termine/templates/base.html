@@ -1,86 +1,183 @@
 {% extends "schalti_ui/base.html" %}
-{% load static %}
+{% load static schalti_tags navigation %}
 
 {% block title %}{% block titel %}{{ SITE_NAME }}{% endblock %}{% endblock %}
-
 {% block brand_url %}{% url 'termine:start' %}{% endblock %}
 {% block app_title %}{{ SITE_NAME }}{% endblock %}
 
-{% block brand_content %}
-  <!-- Kalender-Akzent-Icon statt der schalti_ui-Standarduhr -->
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--schalti-rot)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="3" y="4" width="18" height="18" rx="2"></rect>
-    <path d="M16 2v4M8 2v4M3 10h18"></path>
-  </svg>
-  <span>{{ SITE_NAME }}</span>
-{% endblock %}
+{% block body_class %}{% block koerper %}oeffentlich{% endblock %}{% endblock %}
+{% block shell_class %}{% if user.is_authenticated and user.is_staff or user.is_authenticated and user.fahrlehrer %}schalti-shell--sidebar{% else %}schalti-shell--topbar{% endif %}{% endblock %}
 
 {% block extra_head %}
-  <meta name="color-scheme" content="light dark">
   <link rel="icon" type="image/svg+xml" href="{% static 'favicon.svg' %}">
   <link rel="icon" type="image/png" sizes="32x32" href="{% static 'favicon-32x32.png' %}">
-  <link rel="icon" type="image/png" sizes="16x16" href="{% static 'favicon-16x16.png' %}">
   <link rel="icon" type="image/x-icon" href="{% static 'favicon.ico' %}">
   <link rel="apple-touch-icon" href="{% static 'apple-touch-icon.png' %}">
-  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}?v=2.0.1">
   {% block kopf_extra %}{% endblock %}
 {% endblock %}
 
-{% block body_class %}{% block koerper %}oeffentlich{% endblock %}{% endblock %}
+{% block topbar_leading %}
+  {% if user.is_authenticated and user.is_staff or user.is_authenticated and user.fahrlehrer %}
+    <button type="button" class="btn btn-ghost btn-icon btn-sm schalti-drawer-trigger" data-dialog-open="schalti-mobile-drawer" aria-label="Menü öffnen">
+      {% icon "menu" %}
+    </button>
+  {% endif %}
+{% endblock %}
+
+{% block topbar_brand %}
+  {% if not user.is_authenticated or not user.is_staff and not user.fahrlehrer %}
+    <a href="{% url 'termine:start' %}" class="schalti-brand">
+      <span class="schalti-brand-mark" aria-hidden="true">{% icon "calendar-days" size=15 %}</span>
+      <span class="schalti-brand-text">{{ SITE_NAME }}</span>
+    </a>
+  {% endif %}
+{% endblock %}
+
+{% block topbar_breadcrumbs %}
+  {% if user.is_authenticated and user.is_staff or user.is_authenticated and user.fahrlehrer %}
+    <nav aria-label="Breadcrumb">
+      <ol class="schalti-breadcrumb">
+        <li class="schalti-breadcrumb-item"><a href="{% url 'termine:dashboard' %}">{{ SITE_NAME }}</a></li>
+        <li class="schalti-breadcrumb-item active"><span aria-current="page">{% block crumb_label %}Termine{% endblock %}</span></li>
+      </ol>
+    </nav>
+  {% endif %}
+{% endblock %}
+
+{% block brand_content %}
+  <span class="schalti-brand-mark" aria-hidden="true">{% icon "calendar-days" size=15 %}</span>
+  <span class="schalti-brand-text">{{ SITE_NAME }}</span>
+{% endblock %}
 
 {% block app_switcher %}
   {% if user.is_authenticated %}{{ block.super }}{% endif %}
 {% endblock %}
 
-{% block nav_items %}{% endblock %}
-
-{% block subnav %}
+{% block sidebar %}
   {% if user.is_authenticated and user.is_staff or user.is_authenticated and user.fahrlehrer %}
-    <nav class="schalti-subnav" aria-label="Bereiche">
-      <div class="schalti-subnav-container">
-        {% include "staff/_navigation.html" %}
+    <aside class="schalti-sidebar" aria-label="Hauptnavigation">
+      <div class="schalti-sidebar-header">
+        <a href="{% url 'termine:dashboard' %}" class="schalti-brand">
+          <span class="schalti-brand-mark" aria-hidden="true">{% icon "calendar-days" size=15 %}</span>
+          <span class="schalti-brand-text">{{ SITE_NAME }}</span>
+        </a>
       </div>
-    </nav>
+
+      <nav class="schalti-sidebar-nav" aria-label="Bereiche">
+        <div class="sidebar-group">
+          <div class="sidebar-group-label">Terminverwaltung</div>
+          {% include "staff/_navigation.html" %}
+        </div>
+
+        <div class="sidebar-group">
+          <div class="sidebar-group-label">System</div>
+          <a class="sidebar-link{% if request.resolver_match.url_name == 'einstellungen' %} is-active{% endif %}"{% if request.resolver_match.url_name == 'einstellungen' %} aria-current="page"{% endif %} href="{% url 'termine:einstellungen' %}">
+            {% icon "settings" %}
+            <span class="sidebar-link-text">Einstellungen</span>
+          </a>
+          <a class="sidebar-link" href="{% url 'termine:start' %}">
+            {% icon "external-link" %}
+            <span class="sidebar-link-text">Buchungsseite (Kunden)</span>
+          </a>
+          <button type="button" class="sidebar-link sidebar-link-btn" data-command-open>
+            {% icon "command" %}
+            <span class="sidebar-link-text">App-Switcher</span>
+            <span class="sidebar-link-badge">⌘K</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="schalti-sidebar-footer">
+        <button type="button" class="btn btn-ghost btn-sm schalti-collapse-btn" data-sidebar-toggle>
+          {% icon "panel-left" %}
+          <span class="sidebar-link-text">Einklappen</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Mobiler Navigation-Drawer -->
+    <dialog id="schalti-mobile-drawer" class="schalti-drawer" aria-label="Navigation">
+      <div class="schalti-drawer-sheet">
+        <div class="schalti-sidebar-header">
+          <a href="{% url 'termine:dashboard' %}" class="schalti-brand">
+            <span class="schalti-brand-mark" aria-hidden="true">{% icon "calendar-days" size=15 %}</span>
+            <span class="schalti-brand-text">{{ SITE_NAME }}</span>
+          </a>
+          <button type="button" class="btn btn-ghost btn-icon btn-sm" data-dialog-close aria-label="Menü schließen">
+            {% icon "x" %}
+          </button>
+        </div>
+
+        <nav class="schalti-sidebar-nav" aria-label="Mobile Navigation">
+          <div class="sidebar-group">
+            <div class="sidebar-group-label">Terminverwaltung</div>
+            {% include "staff/_navigation.html" with drawer=True %}
+          </div>
+
+          <div class="sidebar-group">
+            <div class="sidebar-group-label">System</div>
+            <a class="sidebar-link" href="{% url 'termine:einstellungen' %}">
+              {% icon "settings" %}
+              <span class="sidebar-link-text">Einstellungen</span>
+            </a>
+            <a class="sidebar-link" href="{% url 'termine:start' %}">
+              {% icon "external-link" %}
+              <span class="sidebar-link-text">Buchungsseite (Kunden)</span>
+            </a>
+            <button type="button" class="sidebar-link sidebar-link-btn" data-dialog-close data-command-open>
+              {% icon "command" %}
+              <span class="sidebar-link-text">App-Switcher</span>
+              <span class="sidebar-link-badge">⌘K</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </dialog>
   {% endif %}
 {% endblock %}
 
 {% block user_menu %}
   {% if user.is_authenticated %}
-    <li style="margin-left: 0.5rem;">
-      <sl-dropdown hoist>
-        <sl-button slot="trigger" size="small" caret pill>
-          <sl-icon slot="prefix" name="person-circle"></sl-icon>
-          {{ user.first_name|default:user.username }}
-        </sl-button>
-        <sl-menu>
-          <sl-menu-item value="dashboard" href="{% url 'termine:dashboard' %}" onclick="window.location.href='{% url 'termine:dashboard' %}';">
-            <sl-icon slot="prefix" name="speedometer2"></sl-icon> Übersicht
-          </sl-menu-item>
-          <sl-menu-item value="einstellungen" href="{% url 'termine:einstellungen' %}" onclick="window.location.href='{% url 'termine:einstellungen' %}';">
-            <sl-icon slot="prefix" name="gear"></sl-icon> Einstellungen
-          </sl-menu-item>
-          {% if user.is_staff %}
-            <sl-menu-item value="admin" href="/admin/" onclick="window.location.href='/admin/';">
-              <sl-icon slot="prefix" name="shield-check"></sl-icon> Django-Admin
-            </sl-menu-item>
-          {% endif %}
-          <sl-divider></sl-divider>
-          <form id="logout-form" method="post" action="{% url 'termine:logout' %}" style="display:none;">
-            {% csrf_token %}
-          </form>
-          <sl-menu-item value="logout" onclick="document.getElementById('logout-form').submit();">
-            <sl-icon slot="prefix" name="box-arrow-right"></sl-icon> Abmelden
-          </sl-menu-item>
-        </sl-menu>
-      </sl-dropdown>
+    <li>
+      <button type="button" class="user-trigger" popovertarget="termine-user-menu">
+        <span class="user-avatar" aria-hidden="true">{{ user.first_name|default:user.username|slice:":1"|upper }}</span>
+        <span class="user-trigger-name">{{ user.first_name|default:user.username }}</span>
+        {% icon "chevron-down" size=14 css_class="text-muted" %}
+      </button>
+      <div id="termine-user-menu" class="dropdown-menu dropdown-menu--end" popover="auto">
+        <div class="dropdown-label">{{ user.get_full_name|default:user.username }}</div>
+        <div class="dropdown-separator"></div>
+        <a class="dropdown-item" href="{% url 'termine:dashboard' %}">
+          {% icon "gauge" size=15 %}
+          <span>Übersicht</span>
+        </a>
+        <a class="dropdown-item" href="{% url 'termine:einstellungen' %}">
+          {% icon "settings" size=15 %}
+          <span>Einstellungen</span>
+        </a>
+        {% if user.is_staff %}
+          <a class="dropdown-item" href="/admin/">
+            {% icon "shield-check" size=15 %}
+            <span>Django-Admin</span>
+          </a>
+        {% endif %}
+        <div class="dropdown-separator"></div>
+        <form id="logout-form" method="post" action="{% url 'termine:logout' %}" style="display:none;">
+          {% csrf_token %}
+        </form>
+        <button type="button" class="dropdown-item dropdown-item-danger" onclick="document.getElementById('logout-form').submit();">
+          {% icon "log-out" size=15 %}
+          <span>Abmelden</span>
+        </button>
+      </div>
     </li>
   {% endif %}
 {% endblock %}
 
 {% block content %}
-  {# Ziel für htmx-OOB-Message-Swaps (schalti_ui rendert seine Messages selbst, ohne ID) #}
   <div id="flash-messages"></div>
-  <div class="huelle" style="margin-top: 1rem;">
+  <div class="huelle" style="margin-top: 0.5rem;">
     {% block inhalt %}{% endblock %}
   </div>
 {% endblock %}

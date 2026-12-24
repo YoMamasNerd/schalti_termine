@@ -1,3 +1,4 @@
+{% load schalti_tags %}
     {% load socialaccount %}
     {# ========================================================================= #}
     {# TAB 1: Mein Benutzerkonto                                                #}
@@ -12,7 +13,7 @@
             <input type="hidden" name="form_art" value="user_profile">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem">
               <h2 style="margin:0; font-size:1.15rem; display:flex; align-items:center; gap:0.5rem">
-                <sl-icon name="person" style="color:var(--marke)"></sl-icon> Persönliche Angaben
+                {% icon "user" size=16 %} Persönliche Angaben
               </h2>
               <span class="status-pill neutral">Login: {{ request.user.username }}</span>
             </div>
@@ -39,7 +40,7 @@
             {% csrf_token %}
             <input type="hidden" name="form_art" value="password_change">
             <h2 style="margin:0 0 0.5rem; font-size:1.15rem; display:flex; align-items:center; gap:0.5rem">
-              <sl-icon name="key" style="color:var(--marke)"></sl-icon> Passwort ändern
+              {% icon "key-round" size=16 %} Passwort ändern
             </h2>
             <p class="leer" style="margin-bottom:1rem; line-height:1.55">
               Legen Sie ein neues Passwort für Ihren lokalen Login fest.
@@ -64,7 +65,7 @@
           {# --- VoidAuth SSO Karte --- #}
           <div class="karte">
             <h2 style="margin:0 0 0.5rem; font-size:1.15rem; display:flex; align-items:center; gap:0.5rem">
-              <sl-icon name="shield-check" style="color:var(--marke)"></sl-icon> Single Sign-On (VoidAuth)
+              {% icon "shield-check" size=16 %} Single Sign-On (VoidAuth)
             </h2>
             <p class="leer" style="margin-bottom:1rem; line-height:1.55">
               Verknüpfen Sie Ihren Login mit VoidAuth, um sich mit nur einem Klick oder per Passkey anzumelden.

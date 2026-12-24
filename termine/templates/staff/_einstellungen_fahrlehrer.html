@@ -1,3 +1,4 @@
+{% load schalti_tags %}
     {# ========================================================================= #}
     {# TAB 2: Fahrlehrer-Zeiten                                                  #}
     {# ========================================================================= #}
@@ -5,7 +6,7 @@
       {% if ist_inhaber and alle_fahrlehrer.count > 1 %}
         <div class="karte" style="margin-bottom:1.25rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; background:var(--grund)">
           <div style="display:flex; align-items:center; gap:0.6rem">
-            <sl-icon name="person-gear" style="font-size:1.25rem; color:var(--marke)"></sl-icon>
+            {% icon "user-cog" size=20 %}
             <label for="fahrlehrer_select" style="font-weight:600; font-size:0.95rem">Ausgewählter Fahrlehrer:</label>
           </div>
           <form method="get" style="margin:0; display:flex; align-items:center; gap:0.5rem">
@@ -28,7 +29,7 @@
           {% csrf_token %}
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem">
             <h2 style="margin:0; font-size:1.15rem; display:flex; align-items:center; gap:0.5rem">
-              <sl-icon name="clock-history" style="color:var(--marke)"></sl-icon> {{ fahrlehrer.name }}
+              {% icon "history" size=16 %} {{ fahrlehrer.name }}
             </h2>
             {% if fahrlehrer.aktiv %}
               <span class="status-pill success"><span class="status-dot green"></span>Aktiv</span>
@@ -54,18 +55,18 @@
         <div>
           <div class="karte">
             <h2 style="margin:0 0 0.5rem; font-size:1.15rem; display:flex; align-items:center; gap:0.5rem">
-              <sl-icon name="calendar3" style="color:var(--marke)"></sl-icon> Persönliches Kalender-Abo
+              {% icon "calendar-days" size=16 %} Persönliches Kalender-Abo
             </h2>
             <p class="leer" style="margin-bottom:1rem; line-height:1.55">
               Tragen Sie diese Webcal-Adresse in Ihrer Kalender-App (Apple Kalender, Google Kalender, Outlook) als Kalender-Abonnement ein. Neue Buchungen und Stornierungen erscheinen dort automatisch.
             </p>
             
-            <div style="position:relative; margin-bottom:1rem">
-              <pre class="befehl" id="feed-url-box" style="word-break:break-all; white-space:pre-wrap; font-size:0.85rem; padding-right:5.5rem; margin:0"><code>{{ fahrlehrer.feed_url }}</code></pre>
-              <button type="button" class="knopf knopf--leise knopf--klein" 
-                      style="position:absolute; top:0.4rem; right:0.4rem;"
+            <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:1rem">
+              <pre class="befehl" id="feed-url-box" style="flex:1; min-width:0; overflow-x:auto; white-space:nowrap; font-size:0.82rem; margin:0"><code>{{ fahrlehrer.feed_url }}</code></pre>
+              <button type="button" class="knopf knopf--leise knopf--klein"
+                      style="flex:none"
                       onclick="kopiereInZwischenablage('{{ fahrlehrer.feed_url|escapejs }}', 'Kalender-Abo-URL')">
-                <sl-icon name="copy"></sl-icon> Kopieren
+                {% icon "copy" size=16 %} Kopieren
               </button>
             </div>
 
@@ -75,14 +76,14 @@
                   onsubmit="return confirm('Neue Abo-Adresse erzeugen? Das bisherige Abo hört danach auf zu funktionieren.');">
               {% csrf_token %}
               <button class="knopf knopf--leise knopf--klein" type="submit">
-                <sl-icon name="arrow-repeat"></sl-icon> Neue Abo-Adresse generieren
+                {% icon "refresh-cw" size=16 %} Neue Abo-Adresse generieren
               </button>
             </form>
           </div>
 
           <div class="karte" style="margin-top:1.25rem">
             <h2 style="margin:0 0 0.5rem; font-size:1.15rem; display:flex; align-items:center; gap:0.5rem">
-              <sl-icon name="info-circle" style="color:var(--marke)"></sl-icon> Arbeitszeiten &amp; Feiertage
+              {% icon "info" size=16 %} Arbeitszeiten &amp; Feiertage
             </h2>
             <p class="leer" style="line-height:1.55; margin-bottom:0.75rem">
               Gesetzliche Feiertage für <strong>{{ fahrlehrer.get_bundesland_display }}</strong> werden automatisch berücksichtigt und von der Buchung freigehalten.

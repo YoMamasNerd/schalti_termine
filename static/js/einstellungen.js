@@ -56,7 +56,7 @@
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(() => {
         if (typeof window.schaltiToast === 'function') {
-          window.schaltiToast(`${label} in die Zwischenablage kopiert!`, 'success', 'check-circle');
+          window.schaltiToast(`${label} in die Zwischenablage kopiert!`, 'success', 'circle-check');
         } else {
           showToast(`${label} kopiert!`);
         }
@@ -75,7 +75,7 @@
 
   function showToast(text, isError = false) {
     if (typeof window.schaltiToast === 'function') {
-      window.schaltiToast(text, isError ? 'danger' : 'success', isError ? 'exclamation-circle' : 'check-circle');
+      window.schaltiToast(text, isError ? 'danger' : 'success', isError ? 'alert-circle' : 'circle-check');
     }
     // Auch DOM-Element aktualisieren für Tests/Fallback
     if (toast && toastText) {

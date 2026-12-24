@@ -1,7 +1,8 @@
+{% load schalti_tags %}
 <div id="regel-vorschau-box" class="karte" style="margin-bottom:1.25rem">
   <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.6rem">
     <h2 style="margin:0; font-size:1.1rem; display:flex; align-items:center; gap:0.45rem">
-      <sl-icon name="eye" style="color:var(--marke)"></sl-icon>
+      {% icon "eye" size=18 %}
       Vorschau im Horizont
     </h2>
     {% if vorschau_tage %}

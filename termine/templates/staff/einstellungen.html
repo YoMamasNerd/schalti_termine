@@ -4,6 +4,7 @@
 {% load socialaccount %}
 
 {% block titel %}Einstellungen · {{ SITE_NAME }}{% endblock %}
+{% block crumb_label %}Einstellungen{% endblock %}
 
 {% block inhalt %}
   <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem; margin-bottom:1.5rem">
@@ -33,30 +34,30 @@
     <div id="einstellungen-bereich">
     <div class="einstellungen-tabs" role="tablist">
       <button type="button" class="tab-schalter active" data-tab="tab-fahrlehrer" role="tab">
-        <sl-icon name="clock-history" class="tab-icon"></sl-icon>
+        {% icon "history" size=16 %}
         <span>Fahrlehrer-Zeiten</span>
       </button>
       <button type="button" class="tab-schalter" data-tab="tab-urlaube" role="tab">
-        <sl-icon name="calendar2-range" class="tab-icon"></sl-icon>
+        {% icon "calendar-range" size=16 %}
         <span>Urlaube &amp; Sperrzeiten</span>
         {% if sperrzeiten %}<span class="tab-badge">{{ sperrzeiten|length }}</span>{% endif %}
       </button>
       {% if ist_inhaber %}
         <button type="button" class="tab-schalter" data-tab="tab-buchung" role="tab">
-          <sl-icon name="sliders" class="tab-icon"></sl-icon>
+          {% icon "sliders-horizontal" size=16 %}
           <span>Globale Buchungsregeln</span>
         </button>
         <button type="button" class="tab-schalter" data-tab="tab-stammdaten" role="tab">
-          <sl-icon name="folder2-open" class="tab-icon"></sl-icon>
+          {% icon "folder-open" size=16 %}
           <span>Stammdaten &amp; Kataloge</span>
         </button>
         <button type="button" class="tab-schalter" data-tab="tab-system" role="tab">
-          <sl-icon name="gear" class="tab-icon"></sl-icon>
+          {% icon "settings" size=16 %}
           <span>Schnittstellen &amp; System</span>
         </button>
       {% endif %}
       <button type="button" class="tab-schalter" data-tab="tab-mein-profil" role="tab">
-        <sl-icon name="person" class="tab-icon"></sl-icon>
+        {% icon "user" size=16 %}
         <span>Mein Benutzerkonto</span>
       </button>
     </div>
@@ -79,31 +80,25 @@
         to { transform: rotate(360deg); }
       }
       .einstellungen-tabs {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        display: flex;
+        flex-wrap: wrap;
         gap: 0.5rem;
         margin-bottom: 1.5rem;
       }
-      @media (min-width: 640px) {
-        .einstellungen-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      }
-      @media (min-width: 1024px) {
-        .einstellungen-tabs { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-      }
       .tab-schalter {
-        background: var(--schalti-flaeche, var(--flaeche));
-        border: 1px solid var(--schalti-linie, var(--linie));
-        border-radius: var(--schalti-radius-sm, var(--radius-klein));
-        padding: 0.75rem 0.85rem;
+        background: var(--ui-surface);
+        border: 1px solid var(--ui-border);
+        border-radius: var(--ui-radius-md);
+        padding: 0.6rem 0.9rem;
         font-size: 0.88rem;
         font-weight: 600;
-        color: var(--schalti-text-leise, var(--text-leise));
+        color: var(--ui-text-muted);
         cursor: pointer;
         transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
-        display: flex;
+        display: inline-flex;
         align-items: center;
-        gap: 0.5rem;
-        min-width: 0;
+        gap: 0.45rem;
+        flex: 0 1 auto;
         text-align: left;
         line-height: 1.25;
       }
@@ -113,19 +108,16 @@
         color: inherit;
       }
       .tab-schalter > span:not(.tab-icon):not(.tab-badge) {
-        min-width: 0;
         white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
       }
       .tab-schalter:hover {
-        color: var(--schalti-marke, var(--marke));
-        border-color: var(--schalti-marke, var(--marke));
+        color: var(--ui-primary);
+        border-color: var(--ui-primary);
       }
       .tab-schalter.active {
-        color: var(--schalti-marke, var(--marke));
-        border-color: var(--schalti-marke, var(--marke));
-        background: var(--schalti-marke-hell, var(--marke-hell));
+        color: var(--ui-primary);
+        border-color: var(--ui-primary);
+        background: var(--ui-primary-subtle);
       }
       .tab-badge {
         font-size: 0.75rem;
@@ -137,8 +129,8 @@
         margin-left: auto;
       }
       .tab-schalter.active .tab-badge {
-        background: var(--schalti-marke, var(--marke));
-        color: #ffffff;
+        background: var(--ui-primary);
+        color: var(--ui-on-primary);
       }
     </style>
 

@@ -1,3 +1,4 @@
+{% load schalti_tags %}
     {# ========================================================================= #}
     {# TAB 5: Stammdaten & Kataloge                                              #}
     {# ========================================================================= #}
@@ -10,7 +11,7 @@
             <div>
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem">
                 <h2 style="margin:0; font-size:1.15rem; display:flex; align-items:center; gap:0.5rem">
-                  <sl-icon name="people" style="color:var(--marke)"></sl-icon> Fahrlehrer ({{ alle_fahrlehrer.count }})
+                  {% icon "users" size=16 %} Fahrlehrer ({{ alle_fahrlehrer.count }})
                 </h2>
                 <a class="knopf knopf--klein" href="{% url 'termine:fahrlehrer_neu' %}">+ Neuer Fahrlehrer</a>
               </div>
@@ -43,7 +44,7 @@
             <div>
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem">
                 <h2 style="margin:0; font-size:1.15rem; display:flex; align-items:center; gap:0.5rem">
-                  <sl-icon name="calendar-event" style="color:var(--marke)"></sl-icon> Terminarten ({{ terminarten.count }})
+                  {% icon "calendar" size=16 %} Terminarten ({{ terminarten.count }})
                 </h2>
                 <a class="knopf knopf--klein" href="{% url 'termine:terminart_neu' %}">+ Neue Terminart</a>
               </div>
@@ -79,7 +80,7 @@
             <div>
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem">
                 <h2 style="margin:0; font-size:1.15rem; display:flex; align-items:center; gap:0.5rem">
-                  <sl-icon name="card-checklist" style="color:var(--marke)"></sl-icon> Führerscheinklassen ({{ klassen.count }})
+                  {% icon "clipboard-list" size=16 %} Führerscheinklassen ({{ klassen.count }})
                 </h2>
                 <a class="knopf knopf--klein" href="{% url 'termine:klasse_neu' %}">+ Neue Klasse</a>
               </div>
@@ -117,7 +118,7 @@
               <div>
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem">
                   <h2 style="margin:0; font-size:1.15rem; display:flex; align-items:center; gap:0.5rem">
-                    <sl-icon name="shield-lock" style="color:var(--marke)"></sl-icon> Django-Admin (Erweitert)
+                    {% icon "lock" size=16 %} Django-Admin (Erweitert)
                   </h2>
                 </div>
                 <p class="leer" style="font-size:0.88rem; margin-bottom:1rem">

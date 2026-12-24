@@ -1,8 +1,16 @@
+{% load schalti_tags %}
 <div id="flash-messages" hx-swap-oob="true">
   {% for message in messages %}
-    <sl-alert variant="{% if message.tags == 'error' %}danger{% elif message.tags == 'success' %}success{% else %}primary{% endif %}" open closable duration="5000">
-      <sl-icon slot="icon" name="info-circle"></sl-icon>
-      {{ message }}
-    </sl-alert>
+    <div class="alert {% if message.tags == 'error' %}danger{% elif message.tags == 'success' %}success{% else %}info{% endif %}" role="{% if message.tags == 'error' %}alert{% else %}status{% endif %}" style="margin-bottom: 0.75rem;">
+      {% if message.tags == 'error' %}
+        {% icon "octagon-alert" size=16 %}
+      {% elif message.tags == 'success' %}
+        {% icon "circle-check" size=16 %}
+      {% else %}
+        {% icon "info" size=16 %}
+      {% endif %}
+      <div class="alert-body">{{ message }}</div>
+      <button type="button" class="alert-close" aria-label="Schließen">{% icon "x" size=14 %}</button>
+    </div>
   {% endfor %}
 </div>

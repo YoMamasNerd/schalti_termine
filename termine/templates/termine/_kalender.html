@@ -1,3 +1,4 @@
+{% load schalti_tags %}
 {% comment %}
   Monatsgitter. Jeder Tag ist ein echter Link – ohne JavaScript lädt die Seite
   komplett neu, mit htmx wird nur der Buchungsbereich ausgetauscht.
@@ -9,9 +10,9 @@
        hx-get="?monat={{ vorheriger_monat }}{% if querystring %}&{{ querystring }}{% endif %}"
        hx-select="#buchungsbereich" hx-target="#buchungsbereich" hx-swap="outerHTML"
        hx-push-url="true"
-       aria-label="Vorheriger Monat"><sl-icon name="chevron-left"></sl-icon></a>
+       aria-label="Vorheriger Monat">{% icon "chevron-left" size=18 %}</a>
   {% else %}
-    <span class="knopf knopf--leise knopf--pfeil" aria-hidden="true" style="visibility:hidden"><sl-icon name="chevron-left"></sl-icon></span>
+    <span class="knopf knopf--leise knopf--pfeil" aria-hidden="true" style="visibility:hidden">{% icon "chevron-left" size=18 %}</span>
   {% endif %}
 
   <h2>{{ monatsname }}</h2>
@@ -22,9 +23,9 @@
        hx-get="?monat={{ naechster_monat }}{% if querystring %}&{{ querystring }}{% endif %}"
        hx-select="#buchungsbereich" hx-target="#buchungsbereich" hx-swap="outerHTML"
        hx-push-url="true"
-       aria-label="Nächster Monat"><sl-icon name="chevron-right"></sl-icon></a>
+       aria-label="Nächster Monat">{% icon "chevron-right" size=18 %}</a>
   {% else %}
-    <span class="knopf knopf--leise knopf--pfeil" aria-hidden="true" style="visibility:hidden"><sl-icon name="chevron-right"></sl-icon></span>
+    <span class="knopf knopf--leise knopf--pfeil" aria-hidden="true" style="visibility:hidden">{% icon "chevron-right" size=18 %}</span>
   {% endif %}
 </div>
 

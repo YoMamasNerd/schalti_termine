@@ -1,6 +1,8 @@
 {% extends "staff/base_staff.html" %}
+{% load schalti_tags %}
 
 {% block titel %}Tagesplanung · {{ SITE_NAME }}{% endblock %}
+{% block crumb_label %}Tagesplanung{% endblock %}
 
 {% block inhalt %}
   <h1>Tagesplanung</h1>
@@ -52,7 +54,7 @@
           <input type="hidden" name="fahrlehrer" value="{{ fahrlehrer.slug }}">
           <button class="knopf knopf--leise knopf--klein" type="submit"
                   title="FSM-Termine und Belegungszeiten jetzt live abgleichen">
-            <sl-icon name="arrow-clockwise"></sl-icon> FSM synchronisieren
+            {% icon "rotate-cw" size=16 %} FSM synchronisieren
           </button>
         </form>
       {% endif %}

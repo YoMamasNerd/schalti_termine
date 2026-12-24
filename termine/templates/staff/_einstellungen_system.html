@@ -1,3 +1,4 @@
+{% load schalti_tags %}
     {# ========================================================================= #}
     {# TAB 6: Schnittstellen & System                                            #}
     {# ========================================================================= #}
@@ -9,7 +10,7 @@
             <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1rem; flex-wrap:wrap; gap:0.75rem">
               <div>
                 <h2 style="margin:0; font-size:1.15rem; display:flex; align-items:center; gap:0.5rem">
-                  <sl-icon name="envelope" style="color:var(--marke)"></sl-icon> E-Mail- &amp; SMTP-Server
+                  {% icon "mail" size=16 %} E-Mail- &amp; SMTP-Server
                 </h2>
                 <p class="leer" style="margin:0.25rem 0 0; font-size:0.9rem; line-height:1.5">
                   Konfigurieren Sie den SMTP-Server für den automatischen Versand von Buchungsbestätigungen, Stornierungen und Terminerinnerungen.
@@ -65,7 +66,7 @@
               <div class="knopfreihe" style="justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem">
                 <button class="knopf" type="submit">SMTP-Einstellungen speichern</button>
                 <button class="knopf knopf--leise" type="button" id="btn-smtp-live-test" style="border-color:var(--marke); color:var(--marke); font-weight:600">
-                  <sl-icon name="lightning-charge"></sl-icon> SMTP-Authentifizierung live testen
+                  {% icon "zap" size=16 %} SMTP-Authentifizierung live testen
                 </button>
               </div>
             </form>
@@ -99,7 +100,7 @@
             <div class="karte" style="margin:0; display:flex; flex-direction:column; justify-content:space-between;">
               <div>
                 <h2 style="margin:0 0 0.5rem; font-size:1.15rem; display:flex; align-items:center; gap:0.5rem">
-                  <sl-icon name="diagram-3" style="color:var(--marke)"></sl-icon> Fahrschulmanager (FSM)
+                  {% icon "git-branch" size=16 %} Fahrschulmanager (FSM)
                 </h2>
                 <p class="leer" style="line-height:1.55; margin-bottom:1rem">
                   Verknüpft die Online-Terminbuchung direkt mit dem Fahrschulmanager. Synchronisiert Fahrlehrer, blockiert Zeiten automatisch und trägt gebuchte Beratungstermine direkt ein.
@@ -117,7 +118,7 @@
           <div class="karte" style="margin:0; display:flex; flex-direction:column; justify-content:space-between;">
             <div>
               <h2 style="margin:0 0 0.5rem; font-size:1.15rem; display:flex; align-items:center; gap:0.5rem">
-                <sl-icon name="journal-text" style="color:var(--marke)"></sl-icon> System- &amp; Audit-Logs
+                {% icon "file-text" size=16 %} System- &amp; Audit-Logs
               </h2>
               <p class="leer" style="line-height:1.55; margin-bottom:1rem">
                 Filterbare Ereignisprotokolle für Buchungen, Absagen, Termine, FSM-Syncs und Systemaktivitäten. Automatische 30-Tage-Aufbewahrung in der Datenbank.

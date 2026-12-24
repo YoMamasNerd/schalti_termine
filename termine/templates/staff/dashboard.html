@@ -1,6 +1,8 @@
 {% extends "staff/base_staff.html" %}
+{% load schalti_tags %}
 
 {% block titel %}Übersicht · {{ SITE_NAME }}{% endblock %}
+{% block crumb_label %}Übersicht{% endblock %}
 
 {% block inhalt %}
   <div id="dashboard-bereich">
@@ -29,18 +31,14 @@
   <!-- KPI Kennzahlen -->
   <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:1rem; margin-bottom:1.5rem">
     <div class="karte" style="margin:0; padding:0.9rem 1.1rem; display:flex; align-items:center; gap:0.9rem">
-      <div style="width:40px; height:40px; border-radius:8px; background:var(--gruen-hell); color:var(--gruen-dunkel); display:flex; align-items:center; justify-content:center; font-size:1.2rem; font-weight:700">
-        ✓
-      </div>
+      <div style="width:40px; height:40px; border-radius:8px; background:var(--gruen-hell); color:var(--gruen-dunkel); display:flex; align-items:center; justify-content:center; ">{% icon "check" size=20 %}</div>
       <div>
         <div style="font-size:1.4rem; font-weight:700; line-height:1.1">{{ kpi_frei }}</div>
         <div class="leer" style="font-size:0.85rem">Freie Beratungstermine</div>
       </div>
     </div>
     <div class="karte" style="margin:0; padding:0.9rem 1.1rem; display:flex; align-items:center; gap:0.9rem">
-      <div style="width:40px; height:40px; border-radius:8px; background:var(--marke-hell); color:var(--marke-dunkel); display:flex; align-items:center; justify-content:center; font-size:1.2rem; font-weight:700">
-        📅
-      </div>
+      <div style="width:40px; height:40px; border-radius:8px; background:var(--marke-hell); color:var(--marke-dunkel); display:flex; align-items:center; justify-content:center; ">{% icon "calendar-check" size=20 %}</div>
       <div>
         <div style="font-size:1.4rem; font-weight:700; line-height:1.1">{{ kpi_gebucht }}</div>
         <div class="leer" style="font-size:0.85rem">Bestätigte Buchungen</div>
@@ -48,9 +46,7 @@
     </div>
     {% if kpi_offen %}
       <div class="karte" style="margin:0; padding:0.9rem 1.1rem; display:flex; align-items:center; gap:0.9rem; border-color:var(--gelb)">
-        <div style="width:40px; height:40px; border-radius:8px; background:var(--gelb-hell); color:var(--gelb); display:flex; align-items:center; justify-content:center; font-size:1.2rem; font-weight:700">
-          ⏳
-        </div>
+        <div style="width:40px; height:40px; border-radius:8px; background:var(--gelb-hell); color:var(--gelb); display:flex; align-items:center; justify-content:center; ">{% icon "hourglass" size=20 %}</div>
         <div>
           <div style="font-size:1.4rem; font-weight:700; line-height:1.1; color:var(--gelb)">{{ kpi_offen }}</div>
           <div class="leer" style="font-size:0.85rem">Wartet auf Bestätigung</div>
@@ -61,7 +57,7 @@
 
   <!-- Warnungen bei Rhythmus-Kollisionen (zugeklappt als Akkordeon) -->
   {% if kollisionen %}
-    <sl-details style="margin-bottom:1.5rem" summary="⚠️ Kollisionen bei Rhythmus-Terminen ({{ kollisionen|length }})">
+    <div class="accordion" style="margin-bottom:1.5rem"><details><summary>Kollisionen bei Rhythmus-Terminen ({{ kollisionen|length }})</summary><div style="padding: 0 0.75rem 0.75rem 0.75rem;">
       <div class="karte" style="border-left:4px solid var(--rot); margin:0; padding:1rem">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem">
         <h2 style="margin:0; font-size:1.1rem; color:var(--rot); display:flex; align-items:center; gap:0.5rem">
@@ -108,7 +104,7 @@
                         <button type="submit" class="abzeichen kollision-anlegen"
                                 title="Termin in den Kalender von {{ alt.name }} übertragen"
                                 style="background:var(--gruen-hell); color:var(--gruen-dunkel); padding:2px 8px; border-radius:3px; font-size:0.8rem; border:1px solid transparent; cursor:pointer; margin-right:4px">
-                          {{ alt.name }} <sl-icon name="calendar-plus" style="vertical-align:-2px"></sl-icon>
+                          {{ alt.name }} {% icon "calendar-plus" size=16 %}
                         </button>
                       </form>
                     {% endfor %}
@@ -165,7 +161,7 @@
         </div>
       {% endif %}
       </div>
-    </sl-details>
+    </div></details></div>
   {% endif %}
 
   <!-- Gespiegelter Kalender & Tagesdetails -->
@@ -177,7 +173,7 @@
            href="?monat={{ vorheriger_monat }}{% if querystring %}&{{ querystring }}{% endif %}"
            hx-get="?monat={{ vorheriger_monat }}{% if querystring %}&{{ querystring }}{% endif %}"
            hx-select="#dashboard-kalender" hx-target="#dashboard-kalender" hx-swap="outerHTML"
-           aria-label="Vorheriger Monat"><sl-icon name="chevron-left"></sl-icon></a>
+           aria-label="Vorheriger Monat">{% icon "chevron-left" size=16 %}</a>
 
         <h2>{{ monatsname }}</h2>
 
@@ -185,7 +181,7 @@
            href="?monat={{ naechster_monat }}{% if querystring %}&{{ querystring }}{% endif %}"
            hx-get="?monat={{ naechster_monat }}{% if querystring %}&{{ querystring }}{% endif %}"
            hx-select="#dashboard-kalender" hx-target="#dashboard-kalender" hx-swap="outerHTML"
-           aria-label="Nächster Monat"><sl-icon name="chevron-right"></sl-icon></a>
+           aria-label="Nächster Monat">{% icon "chevron-right" size=16 %}</a>
       </div>
 
       <table class="monat">
@@ -244,7 +240,7 @@
 
     <!-- Rechte Spalte: Tagesansicht -->
     <div class="karte" style="margin-bottom:0; display:flex; flex-direction:column">
-      <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:1rem; border-bottom:1px solid var(--linie); padding-bottom:0.6rem">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem; border-bottom:1px solid var(--linie); padding-bottom:0.6rem">
         <h2 style="margin:0">{{ gewaehlter_tag|date:"l, j. F Y" }}</h2>
         <a class="knopf knopf--leise knopf--klein" href="{% url 'termine:tagesplanung' %}?woche={{ gewaehlter_tag|date:'Y-m-d' }}">
           In Tagesplanung öffnen &rarr;
@@ -358,7 +354,7 @@
 
   {% if anstehende_verfallene %}
     <!-- Anstehende unbestätigte Termine (Kunde kommt evtl. trotzdem), zugeklappt wie die Kollisionen -->
-    <sl-details style="margin-bottom:1.5rem" summary="⚠️ Anstehende unbestätigte Reservierungen ({{ anstehende_verfallene|length }})">
+    <div class="accordion" style="margin-bottom:1.5rem"><details><summary>Anstehende unbestätigte Reservierungen ({{ anstehende_verfallene|length }})</summary><div style="padding: 0 0.75rem 0.75rem 0.75rem;">
     <div class="karte" style="border-left:4px solid var(--gelb); margin:0">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem">
         <h2 style="margin:0; font-size:1.1rem; color:var(--text); display:flex; align-items:center; gap:0.5rem">
@@ -416,12 +412,12 @@
         </table>
       </div>
     </div>
-    </sl-details>
+    </div></details></div>
   {% endif %}
 
   <!-- Nächste anstehende Buchungen Tabelle -->
   <div class="karte">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem">
       <h2 style="margin:0">Nächste gebuchte Termine</h2>
       <a class="knopf knopf--leise knopf--klein" href="{% url 'termine:buchungen' %}">Alle Buchungen &rarr;</a>
     </div>

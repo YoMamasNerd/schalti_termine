@@ -1,3 +1,4 @@
+{% load schalti_tags %}
     {# ========================================================================= #}
     {# TAB 3: Globale Buchungsregeln                                             #}
     {# ========================================================================= #}
@@ -11,7 +12,7 @@
             {# Linke Spalte: Fristen & Zeitfenster #}
             <div class="karte">
               <h2 style="margin:0 0 0.5rem; font-size:1.15rem; display:flex; align-items:center; gap:0.5rem">
-                <sl-icon name="sliders" style="color:var(--marke)"></sl-icon> Buchungsfenster &amp; Zeitregeln
+                {% icon "sliders-horizontal" size=16 %} Buchungsfenster &amp; Zeitregeln
               </h2>
               <p class="leer" style="margin-bottom:1.25rem; line-height:1.55">
                 Gilt fahrschulweit für alle Fahrlehrer: Mindest-Vorlauf, Planungshorizont und Reservierungsfristen.
@@ -36,7 +37,7 @@
             <div class="karte">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem">
                 <h2 style="margin:0; font-size:1.15rem; display:flex; align-items:center; gap:0.5rem">
-                  <sl-icon name="card-checklist" style="color:var(--marke)"></sl-icon> Verfügbare Klassen im Buchungsformular
+                  {% icon "clipboard-list" size=16 %} Verfügbare Klassen im Buchungsformular
                 </h2>
               </div>
               <p class="leer" style="margin-bottom:1rem; line-height:1.55">
