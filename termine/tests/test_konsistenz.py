@@ -247,6 +247,7 @@ class KollisionsBehandlung(TestCase):
             beginn=dt.time(10, 0),
             ende=dt.time(12, 0),
             gueltig_ab=timezone.localdate(),
+            feiertage_auslassen=False,
         )
         self.sperre = Sperrzeit.objects.create(
             fahrlehrer=self.fl_blockiert,
