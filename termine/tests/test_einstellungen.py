@@ -232,7 +232,7 @@ class BuchungshorizontEinstellen(Basis):
         # Das öffentliche Buchungsformular weist den Termin ab.
         self.client.logout()
         antwort = self.client.get(reverse("termine:buchen", args=[draussen.pk]))
-        self.assertEqual(antwort.status_code, 409)
+        self.assertEqual(antwort.status_code, 404)
 
         # Und der Dienst lässt sich nicht überreden.
         with self.assertRaises(buchungs_service.TerminNichtVerfuegbar):

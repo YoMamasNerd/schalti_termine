@@ -187,6 +187,10 @@ VOIDAUTH_ENABLED = bool(VOIDAUTH_CLIENT_ID and VOIDAUTH_CLIENT_SECRET and VOIDAU
 
 ACCOUNT_ADAPTER = "termine.account_adapter.NoPublicSignupAccountAdapter"
 SOCIALACCOUNT_ADAPTER = "termine.social_adapter.VoidAuthSocialAccountAdapter"
+ACCOUNT_RATE_LIMITS = {
+    "login_failed": "5/5m",
+    "login": "20/5m",
+}
 SOCIALACCOUNT_EMAIL_AUTHENTICATION = True
 SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT = True
 SOCIALACCOUNT_LOGIN_ON_GET = True
@@ -269,7 +273,7 @@ X_FRAME_OPTIONS = "DENY"
 SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_REFERRER_POLICY = "same-origin"
 
-if not DEBUG:
+if not DEBUG and not IM_TESTLAUF:
     SESSION_COOKIE_SECURE = env_bool("SESSION_COOKIE_SECURE", default=True)
     CSRF_COOKIE_SECURE = env_bool("CSRF_COOKIE_SECURE", default=True)
     SECURE_SSL_REDIRECT = env_bool("SECURE_SSL_REDIRECT", default=False)
@@ -278,10 +282,8 @@ if not DEBUG:
     # Reverse Proxy und damit ohne X-Forwarded-Proto. Ohne diese Ausnahme
     # bekäme er eine Umleitung auf https://127.0.0.1/ – und dort hört niemand.
     SECURE_REDIRECT_EXEMPT = [r"^healthz$"]
-    # HSTS erst einschalten, wenn die Seite dauerhaft per HTTPS läuft – ein zu
-    # früh gesetzter Wert sperrt Besucher für die eingestellte Dauer aus.
-    SECURE_HSTS_SECONDS = int(os.environ.get("SECURE_HSTS_SECONDS", "0"))
-    SECURE_HSTS_INCLUDE_SUBDOMAINS = env_bool("SECURE_HSTS_INCLUDE_SUBDOMAINS", default=False)
+    SECURE_HSTS_SECONDS = int(os.environ.get("SECURE_HSTS_SECONDS", "31536000"))
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = env_bool("SECURE_HSTS_INCLUDE_SUBDOMAINS", default=True)
     SECURE_HSTS_PRELOAD = env_bool("SECURE_HSTS_PRELOAD", default=False)
 
 LOGGING = {

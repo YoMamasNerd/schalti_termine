@@ -428,8 +428,7 @@ class OeffentlicheSeiten(BuchungsBasis):
 
         antwort = self.client.get(reverse("termine:buchen", args=[self.termin.pk]))
 
-        self.assertEqual(antwort.status_code, 409)
-        self.assertContains(antwort, "leider weg", status_code=409)
+        self.assertEqual(antwort.status_code, 404)
 
     def test_ohne_auswahlmoeglichkeit_keine_filterleiste(self):
         # Ein Fahrlehrer, eine Terminart – der Kunde soll nichts auswählen müssen.

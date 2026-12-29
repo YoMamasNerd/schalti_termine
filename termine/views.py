@@ -174,12 +174,7 @@ def buchen(request, termin_id: int):
         or termin.beginn > termin.fahrlehrer.spaetester_start()
     )
     if termin.status != Termin.Status.FREI or ausserhalb or not termin.terminart.aktiv:
-        return render(
-            request,
-            "termine/nicht_verfuegbar.html",
-            {"termin": termin},
-            status=409,
-        )
+        raise Http404("Termin nicht verfügbar.")
 
     if request.method == "POST":
         form = BuchungsForm(request.POST, terminart=termin.terminart)

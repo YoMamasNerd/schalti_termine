@@ -166,3 +166,24 @@ class FahrlehrerSiehtNurSichSelbst(TestCase):
             {"form_art": "smtp", "email_host": "smtp.attack.org"},
         )
         self.assertEqual(antwort_smtp.status_code, 403)
+
+    def test_buchen_liefert_404_fuer_unbekannten_und_nicht_buchbaren_termin(self):
+        import datetime as dt
+
+        from django.utils import timezone
+
+        from ..models import Termin, Terminart
+
+        self.client.logout()
+        art = Terminart.objects.create(name="Beratung", dauer_minuten=60, aktiv=True)
+        vergangen = Termin.objects.create(
+            fahrlehrer=self.anna,
+            terminart=art,
+            beginn=timezone.now() - dt.timedelta(days=2),
+            ende=timezone.now() - dt.timedelta(days=2) + dt.timedelta(hours=1),
+            status=Termin.Status.FREI,
+        )
+        resp_missing = self.client.get(reverse("termine:buchen", args=[999999]))
+        resp_past = self.client.get(reverse("termine:buchen", args=[vergangen.pk]))
+        self.assertEqual(resp_missing.status_code, 404)
+        self.assertEqual(resp_past.status_code, 404)

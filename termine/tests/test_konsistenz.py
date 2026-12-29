@@ -50,7 +50,7 @@ class AbgeschalteteTerminartIstNichtBuchbar(BuchungsBasis):
         self.assertEqual(Termin.objects.buchbar().count(), 0)
 
         antwort = self.client.get(reverse("termine:buchen", args=[self.termin.pk]))
-        self.assertEqual(antwort.status_code, 409)
+        self.assertEqual(antwort.status_code, 404)
 
         with self.assertRaises(buchungs_service.TerminNichtVerfuegbar):
             buchungs_service.reservieren(
