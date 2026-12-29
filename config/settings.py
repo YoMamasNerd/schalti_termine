@@ -303,3 +303,6 @@ if IM_TESTLAUF:
     # Sicheres Hashing kostet pro Testbenutzer spürbar Zeit und bringt im
     # Testlauf nichts. Gilt ausschließlich hier, nie im Betrieb.
     PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
+
+# Shared API-Key für den internen Cockpit-Summary-Endpoint (/api/dashboard-summary/).
+DASHBOARD_API_KEY = os.getenv("DASHBOARD_API_KEY", "").strip()
