@@ -309,3 +309,23 @@ if IM_TESTLAUF:
 
 # Shared API-Key für den internen Cockpit-Summary-Endpoint (/api/dashboard-summary/).
 DASHBOARD_API_KEY = os.getenv("DASHBOARD_API_KEY", "").strip()
+
+# Cache: geteilter docman-Valkey in Produktion, LocMemCache lokal/Tests
+VALKEY_URL = os.getenv("VALKEY_URL", "").strip()
+if VALKEY_URL and not IM_TESTLAUF:
+    CACHES = {
+        "default": {
+            "BACKEND": "django.core.cache.backends.redis.RedisCache",
+            "LOCATION": VALKEY_URL,
+            "KEY_PREFIX": "termine",
+            "TIMEOUT": 300,
+        }
+    }
+else:
+    CACHES = {
+        "default": {
+            "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+            "LOCATION": "termine-cache",
+            "TIMEOUT": 300,
+        }
+    }

@@ -17,6 +17,7 @@ dependencies = [
     "pyjwt[crypto]>=2.8.0",
     "requests>=2.31.0",
     "schalti-ui",
+    "redis>=5.2.0",
 ]
 
 [dependency-groups]

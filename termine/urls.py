@@ -2,6 +2,7 @@ from urllib.parse import urlencode
 
 from django.conf import settings
 from django.contrib.auth import views as auth_views
+from django.core.cache import cache
 from django.shortcuts import redirect
 from django.urls import path, reverse
 
@@ -32,6 +33,32 @@ class SSOLoginView(auth_views.LoginView):
                 return redirect(f"{login_url}?{urlencode({'next': next_url})}")
             return redirect(login_url)
         return super().get(request, *args, **kwargs)
+
+    def post(self, request, *args, **kwargs):
+        forwarded = request.META.get("HTTP_X_FORWARDED_FOR", "")
+        client_ip = (
+            forwarded.split(",")[-1].strip()
+            if forwarded
+            else (request.META.get("REMOTE_ADDR", "") or "unknown")
+        )
+        username = request.POST.get("username", "").strip().lower()
+        ip_key = f"login_ip:{client_ip}"
+        fail_key = f"login_fail:{client_ip}:{username}"
+        ip_attempts = cache.get(ip_key, 0)
+        user_failures = cache.get(fail_key, 0)
+
+        if ip_attempts >= 20 or user_failures >= 5:
+            form = self.get_form()
+            form.add_error(None, "Zu viele Anmeldeversuche. Bitte in 5 Minuten erneut versuchen.")
+            return self.render_to_response(self.get_context_data(form=form), status=429)
+
+        cache.set(ip_key, ip_attempts + 1, timeout=300)
+        response = super().post(request, *args, **kwargs)
+        if request.user.is_authenticated:
+            cache.delete(fail_key)
+        else:
+            cache.set(fail_key, user_failures + 1, timeout=300)
+        return response
 
 
 class SSOLogoutView(auth_views.LogoutView):
